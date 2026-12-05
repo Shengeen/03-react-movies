@@ -1,4 +1,4 @@
-import axios, { type AxiosResponse } from "axios";
+import axios from "axios";
 import type { Movie } from "../types/movie";
 
 interface TMDBResponse {
@@ -11,18 +11,15 @@ export const fetchMovies = async (
   query: string,
   signal?: AbortSignal,
 ): Promise<Movie[]> => {
-  const response: AxiosResponse<TMDBResponse> = await axios.get<TMDBResponse>(
-    TMDB_API_URL,
-    {
-      params: {
-        query,
-      },
-      headers: {
-        Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
-      },
-      signal,
+  const response = await axios.get<TMDBResponse>(TMDB_API_URL, {
+    params: {
+      query,
     },
-  );
+    headers: {
+      Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
+    },
+    signal,
+  });
 
   return response.data.results;
 };
