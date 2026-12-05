@@ -11,8 +11,9 @@ export const fetchMovies = async (
   query: string,
   signal?: AbortSignal,
 ): Promise<Movie[]> => {
-  const response: AxiosResponse<TMDBResponse> =
-    await axios.get<TMDBResponse>(TMDB_API_URL, {
+  const response: AxiosResponse<TMDBResponse> = await axios.get<TMDBResponse>(
+    TMDB_API_URL,
+    {
       params: {
         query,
       },
@@ -20,7 +21,8 @@ export const fetchMovies = async (
         Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
       },
       signal,
-    });
+    },
+  );
 
   return response.data.results;
 };
