@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from "react";
 import type { Movie } from "../../types/movie";
 import styles from "./MovieGrid.module.css";
 
@@ -7,6 +8,16 @@ interface MovieGridProps {
 }
 
 function MovieGrid({ onSelect, movies }: MovieGridProps) {
+  const handleKeyDown = (
+    event: KeyboardEvent<HTMLDivElement>,
+    movie: Movie,
+  ) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onSelect(movie);
+    }
+  };
+
   return (
     <ul className={styles.grid}>
       {movies.map((movie) => (
@@ -14,12 +25,7 @@ function MovieGrid({ onSelect, movies }: MovieGridProps) {
           <div
             className={styles.card}
             onClick={() => onSelect(movie)}
-            onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                onSelect(movie);
-              }
-            }}
+            onKeyDown={(event) => handleKeyDown(event, movie)}
             role="button"
             tabIndex={0}
           >
